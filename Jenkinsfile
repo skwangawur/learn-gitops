@@ -44,7 +44,7 @@ pipeline {
                             stages {
                                 stage('Unit Test') {
                                     steps {
-                                        sh 'go test -race -cover ./...'
+                                        sh 'CGO_ENABLED=1 go test -race -cover ./...'
                                     }
                                 }
                                 stage('Install gosec') {
@@ -66,7 +66,7 @@ pipeline {
                                 stage('Check gofmt') {
                                     steps {
                                         sh '''
-                                            UNFORMATTED=$(gofmt -l .)
+                                            UNFORMATTED=$(find . -path ./vendor -prune -o -name '*.go' -exec gofmt -l {} +)
                                             if [ -n "$UNFORMATTED" ]; then
                                                 echo "File berikut belum di-format dengan gofmt:"
                                                 echo "$UNFORMATTED"

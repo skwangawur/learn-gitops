@@ -96,7 +96,6 @@ func main() {
 		Handler:           router,
 	}
 	log.Fatal(srv.ListenAndServe())
-	
-	
+
 	log.Fatal(srv.ListenAndServe())
 }
