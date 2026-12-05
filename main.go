@@ -95,6 +95,8 @@ func main() {
 		ReadHeaderTimeout: 5 * time.Second,
 		Handler:           router,
 	}
-
+	log.Fatal(srv.ListenAndServe())
+	
+	
 	log.Fatal(srv.ListenAndServe())
 }
